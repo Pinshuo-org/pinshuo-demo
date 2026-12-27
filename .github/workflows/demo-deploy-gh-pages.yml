@@ -1,0 +1,79 @@
+# Tests and builds the demo, then publishes the validated dist/ and wrangler.jsonc to the gh-pages branch.
+# The Cloudflare Worker `pinshuo-demo` is connected to this repository with Workers Builds
+# and deploys from gh-pages with `npx wrangler deploy`; this workflow never calls Cloudflare itself.
+# The daily run picks up what changed in the product repository, whose records center and themes are compiled in.
+# GitHub pauses scheduled runs after 60 days without a commit here; start the workflow by hand to resume.
+name: Demo Deploy gh-pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: demo-deploy-gh-pages-${{ github.ref }}
+  # A publication is never cut off half way; a newer pull request run replaces an older one.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Prepare validated publication payload
+    # Runs on GitHub only; the relay repository does not run it.
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@12.16.1
+      - name: Install
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run setup
+      - run: pnpm test
+      - run: pnpm build
+      - name: Assemble gh-pages publication payload
+        run: |
+          mkdir -p .deploy/gh-pages
+          cp .github/gh-pages/wrangler.jsonc .deploy/gh-pages/
+          cp -R dist .deploy/gh-pages/dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-gh-pages-payload
+          path: .deploy/gh-pages
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy:
+    name: Publish validated snapshot to gh-pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    environment:
+      name: demo-production
+      url: https://pinshuo-demo.hagicode.com
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: demo-gh-pages-payload
+          path: .deploy/gh-pages
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./.deploy/gh-pages
+          force_orphan: true
+          enable_jekyll: false

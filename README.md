@@ -1,11 +1,11 @@
 # Pinshuo Demo
 
-Try [Pinshuo (拼说)](https://github.com/Pinshuo-org/pinshuo), a Chinese input method for pinyin and voice, in your browser: **<https://pinshuo-org.github.io/pinshuo-demo/>**
+Try [Pinshuo (拼说)](https://github.com/Pinshuo-org/pinshuo), a Chinese input method for pinyin and voice, in your browser: **<https://pinshuo-demo.hagicode.com/>**
 
 | Page | What runs there |
 | --- | --- |
-| [`/`](https://pinshuo-org.github.io/pinshuo-demo/) | A recreation of typing and dictation: candidate window, voice results, toolbar, card themes |
-| [`/records/`](https://pinshuo-org.github.io/pinshuo-demo/records/) | The records center, built from the product's unchanged `records/web`, over made-up data |
+| [`/`](https://pinshuo-demo.hagicode.com/) | A recreation of typing and dictation: candidate window, voice results, toolbar, card themes |
+| [`/records/`](https://pinshuo-demo.hagicode.com/records/) | The records center, built from the product's unchanged `records/web`, over made-up data |
 
 The product is native (fcitx5, IBus, TSF, InputMethodKit, a Qt helper), so the first page is written for the demo.
 
@@ -37,18 +37,18 @@ A tour starts from `?tour=<id>` or from "Guided tours" in the demo bar, which us
 
 | Id | Shows |
 | --- | --- |
-| [`type-pinyin`](https://pinshuo-org.github.io/pinshuo-demo/?tour=type-pinyin) | typing a word and a sentence |
-| [`voice-choice`](https://pinshuo-org.github.io/pinshuo-demo/?tour=voice-choice) | choosing when the engines differ |
-| [`voice-majority`](https://pinshuo-org.github.io/pinshuo-demo/?tour=voice-majority) | a majority and its countdown |
-| [`voice-translate`](https://pinshuo-org.github.io/pinshuo-demo/?tour=voice-translate) | speaking Chinese, committing English |
-| [`card-themes`](https://pinshuo-org.github.io/pinshuo-demo/?tour=card-themes) | candidate window colors |
-| [`records-overview`](https://pinshuo-org.github.io/pinshuo-demo/?tour=records-overview) | the records center |
+| [`type-pinyin`](https://pinshuo-demo.hagicode.com/?tour=type-pinyin) | typing a word and a sentence |
+| [`voice-choice`](https://pinshuo-demo.hagicode.com/?tour=voice-choice) | choosing when the engines differ |
+| [`voice-majority`](https://pinshuo-demo.hagicode.com/?tour=voice-majority) | a majority and its countdown |
+| [`voice-translate`](https://pinshuo-demo.hagicode.com/?tour=voice-translate) | speaking Chinese, committing English |
+| [`card-themes`](https://pinshuo-demo.hagicode.com/?tour=card-themes) | candidate window colors |
+| [`records-overview`](https://pinshuo-demo.hagicode.com/?tour=records-overview) | the records center |
 
 A step finds its element by `data-tour`; `tests/tours.test.tsx` walks every tour and fails when a target is gone. A published link keeps naming the same tour, so do not rename an id.
 
 ## Publishing
 
-`.github/workflows/pages.yml` tests, builds and publishes on every push to `main`, and once a day to pick up product changes. The demo has a repository of its own because the product repository's GitHub Pages site is its APT repository.
+`.github/workflows/demo-deploy-gh-pages.yml` tests and builds on every push to `main`, and once a day to pick up product changes. It publishes `dist/` and [`.github/gh-pages/wrangler.jsonc`](.github/gh-pages/wrangler.jsonc) to the `gh-pages` branch. The Cloudflare Worker `pinshuo-demo` is connected to this repository with Workers Builds and deploys that branch with `npx wrangler deploy`, the same way the documentation sites are deployed.
 
 ## License
 

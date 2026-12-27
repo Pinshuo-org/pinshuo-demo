@@ -2,7 +2,7 @@
  * Two static pages. `index.html` is the typing and voice playground; `records/index.html` is the records center, built
  * from the product's unchanged `records/web` sources with a fake API (src/records/mock.ts). `pnpm run setup` puts those
  * sources at `.pinshuo/`.
- * `base: "./"` keeps every address relative, so the build works at a domain root and under a GitHub Pages project path.
+ * `base: "./"` keeps every address relative, so the build works at a domain root and under a sub-path.
  */
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";

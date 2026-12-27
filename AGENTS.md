@@ -4,7 +4,7 @@
 
 ## 项目背景
 
-拼说(Pinshuo)的网页演示,用 GitHub Pages 发布到 <https://pinshuo-org.github.io/pinshuo-demo/>。产品代码在 `Pinshuo-org/pinshuo`,本仓库只放演示。
+拼说(Pinshuo)的网页演示,部署在 Cloudflare Worker `pinshuo-demo` 上,地址 <https://pinshuo-demo.hagicode.com/>。产品代码在 `Pinshuo-org/pinshuo`,本仓库只放演示。
 
 ## 布局
 
@@ -13,6 +13,10 @@
 - `src/tours.ts`:导览;`src/shell.ts`:演示栏和导览(`@hagicode/ui` 的 `demo-bar`、`demo-tour`)。导览 id 是公开链接的一部分,不改名。
 - `public/pinyin.txt`:从万象拼音抽的词库(CC BY 4.0),由 `scripts/build-dict.py` 生成,不手改。
 - `.pinshuo/`:产品源码,`pnpm run setup` 生成(链接到 `../pinshuo`,没有就克隆),不提交。不要在这里改产品代码,去 `pinshuo` 仓库改。
+
+## 部署
+
+`.github/workflows/demo-deploy-gh-pages.yml` 把 `dist/` 和 `.github/gh-pages/wrangler.jsonc` 发布到 `gh-pages` 分支,Cloudflare Workers Builds 从该分支用 `npx wrangler deploy` 部署(做法同 `Pinshuo.Docs`)。`gh-pages` 由工作流生成,不手改。
 
 ## 命令
 
