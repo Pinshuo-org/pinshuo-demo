@@ -1,0 +1,55 @@
+# Pinshuo Demo
+
+Try [Pinshuo (拼说)](https://github.com/Pinshuo-org/pinshuo), a Chinese input method for pinyin and voice, in your browser: **<https://pinshuo-org.github.io/pinshuo-demo/>**
+
+| Page | What runs there |
+| --- | --- |
+| [`/`](https://pinshuo-org.github.io/pinshuo-demo/) | A recreation of typing and dictation: candidate window, voice results, toolbar, card themes |
+| [`/records/`](https://pinshuo-org.github.io/pinshuo-demo/records/) | The records center, built from the product's unchanged `records/web`, over made-up data |
+
+The product is native (fcitx5, IBus, TSF, InputMethodKit, a Qt helper), so the first page is written for the demo.
+
+## What is real and what is made up
+
+- **Pinyin** is decoded in the page from `public/pinyin.txt`, with no grammar model. The installed app does much better.
+- **The other two pinyin engines** exist only for `nihao`, `shurufa` and `yuyin` (`src/ime/multi.ts`).
+- **Voice** records nothing. Each sample sentence carries what the engines "heard" and its translation (`src/ime/voice.ts`).
+- **Records** are answered by `src/records/mock.ts`. It is typed with the records center's own API types, so an API change fails the type check.
+- **Themes** are the product's own files.
+
+The demo loads no analytics.
+
+## Run it
+
+```bash
+pnpm install
+pnpm run setup   # puts the product sources at .pinshuo/: links ../pinshuo if present, else clones it
+pnpm dev
+pnpm test
+pnpm build       # into dist/, with relative addresses
+```
+
+Set `PINSHUO_DIR` to use a product checkout somewhere else.
+
+## Guided tours
+
+A tour starts from `?tour=<id>` or from "Guided tours" in the demo bar, which use `@hagicode/ui/demo-bar` and `demo-tour`. The flows and their texts (Chinese and English) are in `src/tours.ts`:
+
+| Id | Shows |
+| --- | --- |
+| [`type-pinyin`](https://pinshuo-org.github.io/pinshuo-demo/?tour=type-pinyin) | typing a word and a sentence |
+| [`voice-choice`](https://pinshuo-org.github.io/pinshuo-demo/?tour=voice-choice) | choosing when the engines differ |
+| [`voice-majority`](https://pinshuo-org.github.io/pinshuo-demo/?tour=voice-majority) | a majority and its countdown |
+| [`voice-translate`](https://pinshuo-org.github.io/pinshuo-demo/?tour=voice-translate) | speaking Chinese, committing English |
+| [`card-themes`](https://pinshuo-org.github.io/pinshuo-demo/?tour=card-themes) | candidate window colors |
+| [`records-overview`](https://pinshuo-org.github.io/pinshuo-demo/?tour=records-overview) | the records center |
+
+A step finds its element by `data-tour`; `tests/tours.test.tsx` walks every tour and fails when a target is gone. A published link keeps naming the same tour, so do not rename an id.
+
+## Publishing
+
+`.github/workflows/pages.yml` tests, builds and publishes on every push to `main`, and once a day to pick up product changes. The demo has a repository of its own because the product repository's GitHub Pages site is its APT repository.
+
+## License
+
+[Apache-2.0](LICENSE). The demo dictionary is a subset of [rime_wanxiang](https://github.com/amzxyz/rime_wanxiang), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [NOTICE](NOTICE). Rebuild it with `python3 -I scripts/build-dict.py rime-wanxiang-base.zip public/pinyin.txt`.

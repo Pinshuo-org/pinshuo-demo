@@ -1,0 +1,8 @@
+Pinshuo Demo
+Copyright 2026 Pinshuo-org
+
+This product includes software developed by Pinshuo-org.
+
+public/pinyin.txt is derived from rime_wanxiang v18.3.0 (https://github.com/amzxyz/rime_wanxiang) by amzxyz and others,
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Only common words and characters are kept, tone
+marks are removed and frequencies are rounded. That file stays under CC BY 4.0.
