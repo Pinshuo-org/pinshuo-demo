@@ -158,7 +158,10 @@ const en: Strings = {
 
 export const STRINGS: Record<Locale, Strings> = { zh, en };
 
+const docs = (locale: Locale) => `https://pinshuo.hagicode.com/${locale === "en" ? "en-US/" : ""}`;
+
 export const LINKS = {
-  download: "https://github.com/Pinshuo-org/pinshuo/releases/latest",
-  docs: (locale: Locale) => `https://pinshuo.hagicode.com/${locale === "en" ? "en-US/" : ""}`,
+  docs,
+  download: (locale: Locale) => `${docs(locale)}download/`,
+  source: "https://github.com/Pinshuo-org/pinshuo",
 };

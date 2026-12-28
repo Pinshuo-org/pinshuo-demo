@@ -44,13 +44,14 @@ export function startShell(page: Page, locale: () => Locale, readySelector: stri
   const props = (): MountDemoBarOptions => {
     const text = STRINGS[locale()];
     const items: DemoBarItem[] = [
-      { label: text.download, href: LINKS.download, primary: true },
+      { label: text.download, href: LINKS.download(locale()), primary: true },
       { label: text.tours, onClick: () => tours.open() },
       {
         label: page === "records" ? text.toPlayground : text.toRecords,
         onClick: () => window.location.assign(new URL(page === "records" ? "./" : "records/", root(page))),
       },
       { label: text.docs, href: LINKS.docs(locale()) },
+      { label: "GitHub", href: LINKS.source },
       { label: text.reset, onClick: () => window.location.assign(window.location.pathname) },
     ];
     return { title: text.barTitle, notice: text.barNotice, collapseLabel: text.collapse, expandLabel: text.expand, items, placement };
