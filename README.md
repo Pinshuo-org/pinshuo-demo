@@ -9,6 +9,8 @@ Try [Pinshuo (拼说)](https://github.com/Pinshuo-org/pinshuo), a Chinese input 
 
 The product is native (fcitx5, IBus, TSF, InputMethodKit, a Qt helper), so the first page is written for the demo.
 
+The demo bar links to the [documentation](https://pinshuo.hagicode.com/en-US/), its [download page](https://pinshuo.hagicode.com/en-US/download/) and the [source](https://github.com/Pinshuo-org/pinshuo), in the language of the page.
+
 ## What is real and what is made up
 
 - **Pinyin** is decoded in the page from `public/pinyin.txt`, with no grammar model. The installed app does much better.
