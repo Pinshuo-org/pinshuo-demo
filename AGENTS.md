@@ -29,6 +29,7 @@ pnpm build
 ## 约定
 
 - 语音和数据都是编的,不录音,不放任何真实输入内容。
+- 别的站点链到本演示:文档站(首页、侧边栏、产品概览、记录中心的 `/records/`、自定义主题的 `?tour=card-themes`、语音输入的 `?tour=voice-choice`)、组织主页和产品仓库 README。改路径或导览 id 要同步改它们。
 - 产品改了候选窗、按键、语音选择卡、记录中心接口或内置主题时,跟着改这里并跑测试。
 - NAS 上的仓库是源,推 `origin` 的 `main`,由 `.gitea/workflows/sync-main.yml` 同步到 GitHub;不要直接推 GitHub,不要强推。
 - 构建产物和密钥不提交。
