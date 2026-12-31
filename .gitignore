@@ -2,3 +2,14 @@ node_modules/
 dist/
 # The product sources, fetched or linked by `pnpm run setup` (no trailing slash: it may be a link).
 .pinshuo
+
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+__MACOSX/
