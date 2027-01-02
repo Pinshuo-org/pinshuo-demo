@@ -1,0 +1,26 @@
+{
+	"name": "pinshuo-demo",
+	"compatibility_date": "2026-05-04",
+	"workers_dev": true,
+	"assets": {
+		"directory": "./dist"
+	},
+	"routes": [
+		{ "pattern": "pinshuo-demo.hagicode.com", "custom_domain": true }
+	],
+	"observability": {
+		"enabled": false,
+		"head_sampling_rate": 1,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"persist": true,
+			"invocation_logs": true
+		},
+		"traces": {
+			"enabled": false,
+			"persist": true,
+			"head_sampling_rate": 1
+		}
+	}
+}
